@@ -39,6 +39,11 @@ private:
 
     Gaudi::Property<std::string> m_physics_lists_name{this, "PhysicsList", "QGSP_BERT"};
 
+    // Register the Geant4 optical physics (Cherenkov, scintillation and
+    // optical-boundary processes). Off by default; the RICH simulation
+    // switches it on.
+    Gaudi::Property<bool> m_optical_physics{this, "OpticalPhysics", false};
+
     Gaudi::Property<std::vector<std::string>> m_ana_elems{this, "AnaElems"};
     Gaudi::Property<std::vector<std::string>> m_fast_simnames{this, "FastSimG4Tools"};
     Gaudi::Property<std::string> m_root_det_elem{this, "RootDetElem"};

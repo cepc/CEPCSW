@@ -1,0 +1,242 @@
+<lccdd>
+     <!--
+     =====================================================================
+     Cherenkov detector (aerogel RICH) - baseline design for the CEPC TDR
+     =====================================================================
+     Location 2: outside ITK endcap 4, in the TPC bore.  This is the same
+     detector as location 1 (Cherenkov_v01.xml); only the radial and
+     axial constants differ.
+
+     The detector is a cylinder around the beam pipe:
+       - aerogel radiator: 3 layers of 2 cm (total 6 cm)
+       - expansion volume: 30 cm of air behind the radiator
+       - photodetector plane: 1 cm x 1 cm modules on the back of the
+         expansion volume
+       - detector shell: low-mass carbon fibre barrel wall (0.2 mm) and
+         front/back walls (1.5 mm), 0.08 mm ESR reflector on the barrel
+         wall up to the SiPM plane (nothing behind the photodetector).
+         Total length 37.1 cm: the front wall touches the radiator and
+         the photodetector touches the back wall, with no air gaps.
+
+     Material budget along the radiator axis, TDR baseline (~5.0 % X0):
+       front wall, carbon fibre     1.5 mm  X0 = 80 cm    ~0.2 % X0
+       aerogel (3 x 2 cm)           6 cm    X0 = 700 cm   ~0.9 % X0
+       expansion volume (air)       30 cm   X0 = 304 m    ~0.1 % X0
+       SiPM (silicon)               1 mm    X0 = 9.36 cm  ~1.1 % X0
+       PCB (FR4)                    1 mm    X0 = 19.4 cm  ~0.5 % X0
+       cooling plate, carbon fibre  4 mm    X0 = 80 cm    ~0.5 % X0
+       electronics PCB (FR4)        1 mm    X0 = 19.4 cm  ~0.5 % X0
+       electronics Si               1 mm    X0 = 9.36 cm  ~1.1 % X0
+       back wall, carbon fibre      1.5 mm  X0 = 80 cm    ~0.2 % X0
+       total                                             ~5.0 % X0
+
+     Other material-budget scenarios (obtained from this file by changing
+     only the materials/thicknesses listed below; the C++ driver loops
+     over the <component> list, so no code change is needed):
+       - 8.5 % X0: the first TDR estimate - 1.5 mm Al front/back walls,
+         aluminium-filled cooling plate (X0 ~ 40 cm), original aerogel
+         and PCB parameters.
+       - 4 % X0: the historical baseline kept in Cherenkov_v01-4X0.xml
+         (0.5 mm SiPM/PCB, Al walls, carbon-fibre cooling).
+       - 2 % / 5 % / 10 % X0: photodetector-stack variants (0.5 mm
+         SiPM/PCB; siPCBMix PCB; extra 5.5 mm Al plate).
+     The dominant terms are the two walls, the cooling plate, the two
+     silicon layers and the two PCB layers.
+
+     How to change the material budget:
+       - walls: Cherenkov_wall_thickness and CarbonFiber_LowMass;
+       - photodetector stack: the Cherenkov_*_thickness constants and the
+         material attribute of each <component>;
+       - aerogel: the density of FARICH_Aerogel_1/2/3 in
+         CRD_common_v02/materials.xml (X0 = 700 cm at 0.039 g/cm3; a
+         0.3 g/cm3 silica aerogel would give X0 ~ 90 cm).
+
+     Photon-level checks: if you need the Geant4 steps in the radiator,
+     set sensitive="true" on the middle aerogel layer (id="1") and append
+     ",layer:5" to the readout <id> below.  This is for local photon
+     studies only: the extra field changes the cellID layout used by the
+     digitization, so keep it out of production samples.
+     -->
+     <info name="Cherenkov_v02"
+           title="Cherenkov detector (aerogel RICH) - location 2 baseline"
+           author="Li Changru"
+           url="http://cepc.ihep.ac.cn"
+           status="developing"
+           version="v01">
+          <comment>Baseline aerogel RICH, located outside ITK endcap 4. Material budget ~5.0 % X0, see the file header for the breakdown.</comment>
+     </info>
+
+     <define>
+          <constant name="Cherenkov_Global_Z_Start" value="150.6*cm"/>
+          <constant name="Cherenkov_radiator_rmin" value="23.6*cm"/>
+          <constant name="Cherenkov_pd_rmin" value="29.85*cm"/>
+          <constant name="Cherenkov_rmax" value="56.2*cm"/>
+          <!-- leave room for half a module (5 mm) plus the module corner -->
+          <constant name="Cherenkov_pd_layout_rmax" value="Cherenkov_rmax - 1.0*cm"/>
+
+          <constant name="Cherenkov_shell_wall_thickness" value="0.2*mm"/>
+          <constant name="Cherenkov_wall_thickness" value="1.5*mm"/>
+          <constant name="Cherenkov_shell_radius" value="Cherenkov_rmax + 1*mm"/>
+          <constant name="Cherenkov_radiator_layers" value="3"/>
+          <constant name="Cherenkov_radiator_thickness" value="6*cm"/>
+          <constant name="Cherenkov_radiator_layer_thickness" value="Cherenkov_radiator_thickness / Cherenkov_radiator_layers"/>
+          <constant name="Cherenkov_gap_thickness" value="30.0*cm"/>
+
+          <!-- photodetector module: SiPM + PCB + cooling + PCB + Si -->
+          <constant name="Cherenkov_SiPM_thickness" value="1.0*mm"/>
+          <constant name="Cherenkov_PCB_thickness" value="1.0*mm"/>
+          <constant name="Cherenkov_cooling_thickness" value="4.0*mm"/>
+          <constant name="Cherenkov_electronics_PCB_thickness" value="1.0*mm"/>
+          <constant name="Cherenkov_electronics_Si_thickness" value="1.0*mm"/>
+          <constant name="Cherenkov_pd_thickness" value="Cherenkov_SiPM_thickness + Cherenkov_PCB_thickness + Cherenkov_cooling_thickness + Cherenkov_electronics_PCB_thickness + Cherenkov_electronics_Si_thickness"/>
+          <!-- total detector length: front wall, radiator, expansion volume,
+               photodetector stack and back wall; no air gaps in between -->
+          <constant name="Cherenkov_shell_length" value="Cherenkov_wall_thickness + Cherenkov_radiator_thickness + Cherenkov_gap_thickness + Cherenkov_pd_thickness + Cherenkov_wall_thickness"/>
+
+          <constant name="Cherenkov_ESR_thickness" value="0.08*mm"/>
+          <constant name="Cherenkov_pd_module_size" value="1*cm"/>
+
+          <constant name="Cherenkov_radiator_z_0" value="Cherenkov_wall_thickness + Cherenkov_radiator_layer_thickness/2"/>
+          <constant name="Cherenkov_radiator_z_1" value="Cherenkov_radiator_z_0 + Cherenkov_radiator_layer_thickness"/>
+          <constant name="Cherenkov_radiator_z_2" value="Cherenkov_radiator_z_1 + Cherenkov_radiator_layer_thickness"/>
+          <constant name="Cherenkov_pd_z_start" value="Cherenkov_wall_thickness + Cherenkov_radiator_thickness + Cherenkov_gap_thickness"/>
+          <constant name="Cherenkov_pd_module_z" value="Cherenkov_pd_z_start + Cherenkov_pd_thickness/2"/>
+          <constant name="Cherenkov_shell_z" value="Cherenkov_shell_length/2"/>
+          <constant name="Cherenkov_shell_front_cap_z" value="Cherenkov_wall_thickness/2"/>
+          <constant name="Cherenkov_shell_back_cap_z" value="Cherenkov_shell_length - Cherenkov_wall_thickness/2"/>
+          <!-- envelope spans front cap front face to back cap back face -->
+          <constant name="Cherenkov_envelope_dz" value="Cherenkov_shell_length/2"/>
+     </define>
+
+     <detectors>
+          <!-- RICH sub-detector id in the 5-bit system field of the CEPC
+               cellID convention, used by the Cherenkov hits; 8 is not
+               used by any other sub-detector. The id must stay below 32:
+               with an 8-bit system field cellID & 0x1F would read 4,
+               i.e. the TPC system id. -->
+          <detector id="8"
+                    name="Cherenkov"
+                    type="Cherenkov_v01"
+                    vis="VXDVis"
+                    readout="CherenkovCollection"
+                    insideTrackingVolume="true">
+
+               <dimensions rmin="Cherenkov_radiator_rmin" rmax="Cherenkov_shell_radius + Cherenkov_shell_wall_thickness" dz="Cherenkov_envelope_dz"/>
+
+               <!-- aerogel radiator: three layers with increasing refractive index -->
+               <layer id="0"
+                    rmin="Cherenkov_radiator_rmin"
+                    rmax="Cherenkov_rmax"
+                    thickness="Cherenkov_radiator_layer_thickness"
+                    z_offset="Cherenkov_radiator_z_0"
+                    material="FARICH_Aerogel_1"
+                    vis="AerogelVis1"
+                    sensitive="false"/>
+
+               <layer id="1"
+                    rmin="Cherenkov_radiator_rmin"
+                    rmax="Cherenkov_rmax"
+                    thickness="Cherenkov_radiator_layer_thickness"
+                    z_offset="Cherenkov_radiator_z_1"
+                    material="FARICH_Aerogel_2"
+                    vis="AerogelVis2"
+                    sensitive="false"/>
+
+               <layer id="2"
+                    rmin="Cherenkov_radiator_rmin"
+                    rmax="Cherenkov_rmax"
+                    thickness="Cherenkov_radiator_layer_thickness"
+                    z_offset="Cherenkov_radiator_z_2"
+                    material="FARICH_Aerogel_3"
+                    vis="AerogelVis3"
+                    sensitive="false"/>
+
+               <!-- detector shell: carbon-fibre barrel wall, front/back walls, ESR reflector -->
+               <layer id="3"
+                    rmin="Cherenkov_shell_radius"
+                    rmax="Cherenkov_shell_radius + Cherenkov_shell_wall_thickness"
+                    thickness="Cherenkov_shell_length"
+                    z_offset="Cherenkov_shell_z"
+                    material="CarbonFiber_LowMass"
+                    vis="ShellVisC"
+                    sensitive="false"/>
+
+               <layer id="4"
+                    rmin="Cherenkov_radiator_rmin"
+                    rmax="Cherenkov_shell_radius"
+                    thickness="Cherenkov_wall_thickness"
+                    z_offset="Cherenkov_shell_front_cap_z"
+                    material="CarbonFiber_LowMass"
+                    vis="ShellVisC"
+                    sensitive="false"/>
+
+               <layer id="5"
+                    rmin="Cherenkov_pd_rmin"
+                    rmax="Cherenkov_shell_radius"
+                    thickness="Cherenkov_wall_thickness"
+                    z_offset="Cherenkov_shell_back_cap_z"
+                    material="CarbonFiber_LowMass"
+                    vis="ShellVisC"
+                    sensitive="false"/>
+
+               <layer id="6"
+                    rmin="Cherenkov_shell_radius - Cherenkov_ESR_thickness"
+                    rmax="Cherenkov_shell_radius"
+                    thickness="Cherenkov_radiator_thickness + Cherenkov_gap_thickness"
+                    z_offset="Cherenkov_wall_thickness + (Cherenkov_radiator_thickness + Cherenkov_gap_thickness)/2"
+                    material="G4_ESR"
+                    vis="ShellVisC"
+                    sensitive="false"/>
+
+               <!-- photodetector: modules on the back of the expansion volume
+                    (SiPM + FR4 PCB + carbon-fibre cooling + FR4 PCB + Si) -->
+               <photondetector id="10">
+                    <dimensions dx="Cherenkov_pd_module_size" dy="Cherenkov_pd_module_size" thickness="Cherenkov_pd_thickness"/>
+
+                    <layout rmin="Cherenkov_pd_rmin" rmax="Cherenkov_pd_layout_rmax" z_pos="Cherenkov_pd_module_z"/>
+
+                    <component name="SiPM_Sensor"
+                               thickness="Cherenkov_SiPM_thickness"
+                               material="SiPM"
+                               vis="SiPMVis"
+                               sensitive="true"
+                               readout="CherenkovCollection"/>
+
+                    <component name="PCB_Backplane"
+                               thickness="Cherenkov_PCB_thickness"
+                               material="FR4"
+                               vis="PCBVis"
+                               sensitive="false"/>
+
+                    <component name="Cooling_Plate"
+                               thickness="Cherenkov_cooling_thickness"
+                               material="CarbonFiber_LowMass"
+                               vis="ShellVisC"
+                               sensitive="false"/>
+
+                    <component name="Electronics_PCB"
+                               thickness="Cherenkov_electronics_PCB_thickness"
+                               material="FR4"
+                               vis="PCBVis"
+                               sensitive="false"/>
+
+                    <component name="Electronics_Si"
+                               thickness="Cherenkov_electronics_Si_thickness"
+                               material="G4_Si"
+                               vis="RedVis"
+                               sensitive="false"/>
+               </photondetector>
+          </detector>
+     </detectors>
+
+     <readouts>
+          <readout name="CherenkovCollection">
+               <segmentation type="CartesianGridXY" grid_size_x="1.0*mm" grid_size_y="1.0*mm" />
+
+               <!-- 5-bit system field, the same layout as the other CEPC
+                    sub-detectors, so generic decoders (cellID & 0x1F) get
+                    the RICH system id instead of the TPC one. -->
+               <id>system:5,side:-2,module:14,x:-16,y:-16</id>
+          </readout>
+     </readouts>
+</lccdd>
