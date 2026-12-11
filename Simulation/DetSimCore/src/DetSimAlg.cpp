@@ -14,6 +14,7 @@
 #include "G4PhysListFactory.hh"
 #include "G4EmParameters.hh"
 #include "G4StepLimiterPhysics.hh"
+#include "G4OpticalPhysics.hh"
 #include "G4FastSimulationPhysics.hh"
 #include "PrimaryGeneratorAction.h"
 
@@ -77,6 +78,9 @@ DetSimAlg::initialize() {
 
         // register addition physics list
         modularPhysicsList->RegisterPhysics(new G4StepLimiterPhysics());
+        if (m_optical_physics.value()) {
+            modularPhysicsList->RegisterPhysics(new G4OpticalPhysics());
+        }
 
         // register fastsim physics
         G4FastSimulationPhysics* fastsim_physics = new G4FastSimulationPhysics();

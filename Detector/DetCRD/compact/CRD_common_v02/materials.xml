@@ -55,6 +55,144 @@
     2.90*eV 0.
     3.47*eV 0.  
     "/>
+    <matrix name="RINDEX__Aerogel1" coldim="2" values="
+    1.4*eV 1.007
+    4.1*eV 1.007
+    "/>
+    <matrix name="RINDEX__Aerogel2" coldim="2" values="
+    1.4*eV 1.008
+    4.1*eV 1.008
+    "/>
+    <matrix name="RINDEX__Aerogel3" coldim="2" values="
+    1.4*eV 1.009
+    4.1*eV 1.009
+    "/>
+    <matrix name="ABSLENGTH__Aerogel" coldim="2" values="
+    1.5*eV 400.0*cm
+    4.0*eV 400.0*cm
+    8.0*eV 400.0*cm
+    "/>
+    <matrix name="RAYLEIGH__Aerogel" coldim="2" values="
+    1.50*eV 838.72*mm
+    1.75*eV 452.72*mm
+    2.00*eV 265.38*mm
+    2.25*eV 165.67*mm
+    2.50*eV 108.70*mm
+    2.75*eV 74.24*mm
+    3.00*eV 52.42*mm
+    3.25*eV 38.06*mm
+    3.50*eV 28.30*mm
+    3.75*eV 21.47*mm
+    4.00*eV 16.59*mm
+    "/>
+    <!-- C4F10 gas radiator -->
+    <matrix name="RINDEX__C4F10" coldim="2" values="
+    1.0*eV   1.0014
+    5.0*eV   1.0014
+    "/>
+    <matrix name="ABSLENGTH__C4F10" coldim="2" values="
+    1.5*eV   1000*cm
+    4.0*eV   1000*cm
+    8.0*eV   1000*cm
+    "/>
+    <matrix name="RAYLEIGH__C4F10" coldim="2" values="
+    1.50*eV 500.0*cm
+    2.00*eV 300.0*cm
+    3.00*eV 100.0*cm
+    4.00*eV 30.0*cm
+    "/>
+    <!-- Si aerogel radiator (3 focusing layers, SiO2 low-density) -->
+    <matrix name="RINDEX__SiAerogel1" coldim="2" values="
+    1.4*eV 1.028
+    4.1*eV 1.028
+    "/>
+    <matrix name="RINDEX__SiAerogel2" coldim="2" values="
+    1.4*eV 1.030
+    4.1*eV 1.030
+    "/>
+    <matrix name="RINDEX__SiAerogel3" coldim="2" values="
+    1.4*eV 1.032
+    4.1*eV 1.032
+    "/>
+    <matrix name="ABSLENGTH__SiAerogel" coldim="2" values="
+    1.5*eV 300.0*cm
+    4.0*eV 300.0*cm
+    8.0*eV 300.0*cm
+    "/>
+    <matrix name="RAYLEIGH__SiAerogel" coldim="2" values="
+    1.50*eV 100.0*cm
+    2.00*eV 60.0*cm
+    3.00*eV 30.0*cm
+    4.00*eV 10.0*cm
+    "/>
+
+    <matrix name="REFLECTIVITY__SiPM" coldim="2" values="
+    1.5*eV 0.0
+    7.0*eV 0.0
+    "/>
+    <matrix name="EFFICIENCY__SiPM" coldim="2" values=" 
+    1.24*eV 0.00    
+    1.38*eV 0.03    
+    1.55*eV 0.08    
+    1.77*eV 0.17    
+    2.07*eV 0.31    
+    2.48*eV 0.47    
+    2.76*eV 0.50    
+    3.10*eV 0.42    
+    3.54*eV 0.17    
+    4.13*eV 0.00
+    "/>
+    <matrix name="REFLECTIVITY__ESR" coldim="2" values="
+    1.5*eV 0.985
+    2.0*eV 0.985
+    2.5*eV 0.985
+    3.0*eV 0.985
+    3.14*eV 0.98
+    3.3*eV 0.90
+    3.5*eV 0.5
+    4.0*eV 0. 
+    "/>
+    <matrix name="TRANSMITTANCE__ESR" coldim="2" values="
+    1.5*eV 0.015
+    2.0*eV 0.015
+    2.5*eV 0.015
+    3.0*eV 0.015
+    3.14*eV 0.02
+    3.3*eV 0.1
+    3.5*eV 0.5
+    4.0*eV 1.
+    "/>
+    <!-- Mirror reflectivity (aluminium mirror; covers the SiPM sensitive
+         range 1.38-4.13 eV; adjust if needed). -->
+    <matrix name="REFLECTIVITY__Mirror" coldim="2" values="
+    1.38*eV 0.90
+    1.6*eV  0.90
+    2.0*eV  0.90
+    2.5*eV  0.90
+    3.0*eV  0.90
+    3.5*eV  0.90
+    4.13*eV 0.90
+    "/>
+    <matrix name="RINDEX__SiPM" coldim="2" values="
+    1.3*eV 1.5
+    4.2*eV 1.5
+    "/>
+    <matrix name="ABSLENGTH__SiPM" coldim="2" values="
+    1.5*eV 0.001*mm
+    7.0*eV 0.001*mm
+    "/>
+    <matrix name="EFFICIENCY__FULL" coldim="2" values="
+    1.37760*eV 1.0
+    4.13281*eV 1.0
+    "/>
+    <matrix name="EFFICIENCY__NULL" coldim="2" values="
+    1.37760*eV 0.0
+    4.13281*eV 0.0
+    "/>
+    <matrix name="RINDEX__Vac" coldim="2" values="
+    1.0*eV 1.0
+    7.1*eV 1.0
+    "/>
   </properties>
 
   <materials>
@@ -406,6 +544,17 @@
       <fraction n="0.0684428" ref="H"/>
       <fraction n="0.0671091" ref="Br"/>
     </material>
+
+    <!-- FR4 printed circuit board of the RICH photodetector (X0 = 19.4 cm) -->
+    <material name="FR4" state="solid">
+      <MEE unit="eV" value="88.255598548367"/>
+      <D unit="g/cm3" value="1.534"/>
+      <fraction n="0.180774" ref="Si"/>
+      <fraction n="0.405633" ref="O"/>
+      <fraction n="0.278042" ref="C"/>
+      <fraction n="0.0684428" ref="H"/>
+      <fraction n="0.0671091" ref="Br"/>
+    </material>
     <material name="G4_Fe" state="solid">
       <MEE unit="eV" value="286"/>
       <D unit="g/cm3" value="7.874"/>
@@ -487,6 +636,16 @@
     <material name="CarbonFiber_15percent">
       <D type="density" value="0.225" unit="g/cm3"/>
       <fraction n="1.0" ref="CarbonFiber"/>
+    </material>
+
+    <!-- Low-mass carbon fibre of the RICH walls and cooling plate
+         (X0 = 80 cm, TDR update) -->
+    <material name="CarbonFiber_LowMass" state="solid">
+      <MEE unit="eV" value="70.7270877537631"/>
+      <D unit="g/cm3" value="0.5245"/>
+      <fraction n="0.794091986922138" ref="C"/>
+      <fraction n="0.058408571165309" ref="H"/>
+      <fraction n="0.147499441912553" ref="O"/>
     </material>
     <material name="G4_GRAPHITE" state="solid">
       <MEE unit="eV" value="78"/>
@@ -650,6 +809,14 @@
       <D value="0.90" unit="g/cm3" />
       <composite n="2" ref="C"/>
       <composite n="4" ref="H" />
+    </material>
+
+    <!-- Mirror body material (aluminium, the usual reflective layer; the
+         optical properties such as reflectivity are on the Mirror_surf
+         optical surface). -->
+    <material name="Mirror_Al" state="solid">
+      <D value="2.70" unit="g/cm3" />
+      <composite n="1" ref="Al"/>
     </material>
 
     <material name="G4_ECAL_electronics" state="solid">
@@ -902,11 +1069,100 @@
       <fraction n="0.2" ref="Polyimide"/>
       <fraction n="0.8" ref="Cu"/>
     </material>
+
+    <!-- Aerogel radiator: the density is tuned to give X0 = 700 cm, as in
+         the TDR material-budget table (0.0386 g/cm3; a 0.3 g/cm3 silica
+         aerogel would have X0 ~ 90 cm). -->
+    <material name="FARICH_Aerogel_1">
+      <D type="density" value="0.0386" unit="g/cm3"/>
+      <composite n="1" ref="Si"/>
+      <composite n="2" ref="O"/>
+      <property name="RINDEX" ref="RINDEX__Aerogel1"/>
+      <property name="ABSLENGTH" ref="ABSLENGTH__Aerogel"/>
+      <property name="RAYLEIGH" ref="RAYLEIGH__Aerogel"/>
+    </material>
+
+    <material name="FARICH_Aerogel_2">
+      <D type="density" value="0.0386" unit="g/cm3"/>
+      <composite n="1" ref="Si"/>
+      <composite n="2" ref="O"/>
+      <property name="RINDEX" ref="RINDEX__Aerogel2"/>
+      <property name="ABSLENGTH" ref="ABSLENGTH__Aerogel"/>
+      <property name="RAYLEIGH" ref="RAYLEIGH__Aerogel"/>
+    </material>
+
+    <material name="FARICH_Aerogel_3">
+      <D type="density" value="0.0386" unit="g/cm3"/>
+      <composite n="1" ref="Si"/>
+      <composite n="2" ref="O"/>
+      <property name="RINDEX" ref="RINDEX__Aerogel3"/>
+      <property name="ABSLENGTH" ref="ABSLENGTH__Aerogel"/>
+      <property name="RAYLEIGH" ref="RAYLEIGH__Aerogel"/>
+    </material>
+
+    <material name="C4F10_gas">
+      <D type="density" value="0.0106" unit="g/cm3"/>
+      <composite n="4" ref="C"/>
+      <composite n="10" ref="F"/>
+      <property name="RINDEX" ref="RINDEX__C4F10"/>
+      <property name="ABSLENGTH" ref="ABSLENGTH__C4F10"/>
+      <property name="RAYLEIGH" ref="RAYLEIGH__C4F10"/>
+    </material>
+
+    <material name="SiAerogel_1">
+      <D type="density" value="0.01" unit="g/cm3"/>
+      <composite n="1" ref="Si"/>
+      <composite n="2" ref="O"/>
+      <property name="RINDEX" ref="RINDEX__SiAerogel1"/>
+      <property name="ABSLENGTH" ref="ABSLENGTH__SiAerogel"/>
+      <property name="RAYLEIGH" ref="RAYLEIGH__SiAerogel"/>
+    </material>
+
+    <material name="SiAerogel_2">
+      <D type="density" value="0.01" unit="g/cm3"/>
+      <composite n="1" ref="Si"/>
+      <composite n="2" ref="O"/>
+      <property name="RINDEX" ref="RINDEX__SiAerogel2"/>
+      <property name="ABSLENGTH" ref="ABSLENGTH__SiAerogel"/>
+      <property name="RAYLEIGH" ref="RAYLEIGH__SiAerogel"/>
+    </material>
+
+    <material name="SiAerogel_3">
+      <D type="density" value="0.01" unit="g/cm3"/>
+      <composite n="1" ref="Si"/>
+      <composite n="2" ref="O"/>
+      <property name="RINDEX" ref="RINDEX__SiAerogel3"/>
+      <property name="ABSLENGTH" ref="ABSLENGTH__SiAerogel"/>
+      <property name="RAYLEIGH" ref="RAYLEIGH__SiAerogel"/>
+    </material>
+
+    <material name="SiPM">
+      <D type="density" value="2.33" unit="g/cm3"/>
+      <composite n="1" ref="Si"/>
+      <property name="RINDEX" ref="RINDEX__Vac"/>
+      <property name="ABSLENGTH" ref="ABSLENGTH__SiPM"/>
+    </material>
+
+    <material name="OpticalAir">
+      <D unit="g/cm3" value="0.00120479"/>
+      <fraction n="1" ref="G4_AIR"/>
+      <property name="RINDEX" ref="RINDEX__Air"/>
+    </material>
   </materials>
 
   <surfaces>
     <opticalsurface name="Muon_surf_stripe" model="glisur" finish="polished" type="dielectric_metal"/>
     <opticalsurface name="Muon_surf_fiber" model="glisur" finish="polished" type="dielectric_metal"/>
-  </surfaces>  
+    <opticalsurface name="SiPM_surf" model="glisur" finish="polished" type="dielectric_dielectric">
+      <property name="TRANSMITTANCE" ref="EFFICIENCY__SiPM"/>
+      <property name="REFLECTIVITY" ref="REFLECTIVITY__SiPM"/>
+    </opticalsurface>
+    <opticalsurface name="ESR_surf" model="glisur" finish="polished" type="dielectric_metal">
+      <property name="REFLECTIVITY" ref="REFLECTIVITY__ESR"/>
+    </opticalsurface>
+    <opticalsurface name="Mirror_surf" model="glisur" finish="polished" type="dielectric_metal">
+      <property name="REFLECTIVITY" ref="REFLECTIVITY__Mirror"/>
+    </opticalsurface>
+  </surfaces>
 
 </lccdd>

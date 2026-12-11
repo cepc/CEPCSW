@@ -411,6 +411,14 @@
     <vis name="BlackVis"         alpha="1.0" r="0.0" g="0.0"  b="0.0"   showDaughters="true"  visible="true"/>
     <vis name="GrayVis"          alpha="1.0" r="0.5" g="0.5"  b="0.5"   showDaughters="true"  visible="true"/>
     <vis name="TurquoiseVis"     alpha="1.0" r="0.0" g="0.5"  b="0.5"   showDaughters="true"  visible="true"/>
+
+    <vis name="AerogelVis1"   alpha="0.40" r="0.20" g="0.80" b="0.85" showDaughters="true" visible="true"/>
+    <vis name="AerogelVis2"   alpha="0.40" r="0.22" g="0.78" b="0.88" showDaughters="true" visible="true"/>
+    <vis name="AerogelVis3"   alpha="0.40" r="0.24" g="0.76" b="0.90" showDaughters="true" visible="true"/>
+    <vis name="ReflectorVis"  alpha="0.90" r="0.80" g="0.78" b="0.95" showDaughters="true" visible="true"/>
+    <vis name="SiPMVis"       alpha="0.98" r="0.10" g="0.65" b="1.00" showDaughters="true" visible="true"/>
+    <vis name="PCBVis"        alpha="1.00" r="0.12" g="0.10" b="0.28" showDaughters="true" visible="true"/>
+    <vis name="ShellVisC"     alpha="0.95" r="0.18" g="0.18" b="0.20" showDaughters="true" visible="true"/>
   </display>
 
 </lccdd>
